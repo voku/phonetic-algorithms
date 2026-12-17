@@ -25,6 +25,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
    specification. This changes the code of words like "Kirche" ("478" -> "474")
    and therefore un-merges them from words like "Kirsche" ("478"). A phonetic
    index that was built with an older release has to be rebuilt.
+- "PhoneticGerman::phonetic_word()": a word without letters (e.g. "123" or "-") returns "" without an
+  "Undefined array key 0" warning on PHP >= 8.2, where `str_split('')` returns `[]`
 
 ### Changed
 - allow "voku/portable-utf8" `^7.0` next to `^6.x` (7.0 requires "voku/portable-ascii" `^3.0`); the tests pass with both
