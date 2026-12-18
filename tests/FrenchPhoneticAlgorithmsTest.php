@@ -55,6 +55,24 @@ class FrenchPhoneticAlgorithmsTest extends \PHPUnit\Framework\TestCase
     self::assertEquals($expected, $phonetic->phonetic_word($char));
   }
 
+  public function testMaxLengthCutsTheCode()
+  {
+    $phonetic = new PhoneticFrench();
+
+    self::assertSame('ANTIKONSTITUSION', $phonetic->phonetic_word('anticonstitutionnellement'));
+    self::assertSame('ANTIKONSTITUSION', $phonetic->phonetic_word('anticonstitutionnellement', 16));
+    self::assertSame('ANTIKONSTITUSIONELEMAN', $phonetic->phonetic_word('anticonstitutionnellement', 32));
+    self::assertSame('ANTIK', $phonetic->phonetic_word('anticonstitutionnellement', 5));
+    self::assertSame('LIBIN', $phonetic->phonetic_word('Lybien', 32));
+  }
+
+  public function testMaxLengthMustBePositive()
+  {
+    $this->expectException(\InvalidArgumentException::class);
+
+    (new PhoneticFrench())->phonetic_word('anticonstitutionnellement', 0);
+  }
+
   public function testEmptyWordReturnsEmptyIndex()
   {
     $phonetic = new PhoneticFrench();

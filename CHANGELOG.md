@@ -3,6 +3,9 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Added
+- "PhoneticFrench::phonetic_word()": optional `$max_length` parameter (default 16, as before) for the length of the
+  returned code; values below 1 throw an `InvalidArgumentException` (ported from #3 by @mixio)
 
 ## [6.0.0] - 2026-12-17
 ### Added
