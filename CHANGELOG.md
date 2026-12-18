@@ -4,6 +4,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [6.1.1] - 2026-12-18
+### Fixed
+- the Composer dist archive no longer ships the "bin/agent-loop" dev wrapper and "renovate.json"
+  (both are now "export-ignore" in ".gitattributes")
+
 ## [6.1.0] - 2026-12-18
 ### Added
 - "PhoneticFrench::phonetic_word()": optional `$max_length` parameter (default 16, as before) for the length of the
