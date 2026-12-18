@@ -81,11 +81,17 @@ final class PhoneticFrench implements PhoneticInterface
    * Édouard BERGÉ
    *
    * @param string $word
+   * @param int    $max_length <p>The longest code that the main algorithm returns (16 by default). Short
+   *                           words that fall back to their own letters are not cut.</p>
    *
    * @return string
    */
-  public function phonetic_word($word): string
+  public function phonetic_word($word, int $max_length = 16): string
   {
+    if ($max_length < 1) {
+      throw new \InvalidArgumentException('$max_length must be at least 1, got ' . $max_length . '.');
+    }
+
     $accents = [
         'É' => 'E',
         'È' => 'E',
@@ -754,9 +760,9 @@ final class PhoneticFrench implements PhoneticInterface
       }
     }
 
-    // Je limite à 16 caractères mais vous faites comme vous voulez!
+    // Je limite à $max_length caractères (16 par défaut), mais vous faites comme vous voulez!
     if (\strlen($word) > 1) {
-      return \substr($word, 0, 16);
+      return \substr($word, 0, $max_length);
     }
 
     return '';
