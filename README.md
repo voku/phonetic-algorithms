@@ -139,7 +139,7 @@ contracts and the run receipts live under `.agent-loop/`.
 
 ```sh
 make agent_loop_install
-bin/agent-loop init status
+bin/agent-loop setup status
 bin/agent-loop board summary
 ```
 

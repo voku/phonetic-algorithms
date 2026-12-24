@@ -24,16 +24,16 @@ Install it once:
 
 ```bash
 make agent_loop_install       # composer install --working-dir=tools/agent-loop
-bin/agent-loop init status
+bin/agent-loop setup status
 ```
 
-`init status` prints the exact activation commands for this checkout. Host
+`setup status` prints the exact activation commands for this checkout. Host
 assets such as `.claude/` are generated from the pinned Composer package and are
 **not tracked**; this avoids keeping a second, stale copy of package-owned
 workflow guidance in the repository. Generate or refresh them locally with:
 
 ```bash
-make install_agent_assets     # or: bin/agent-loop init install-assets --agent=claude
+make install_agent_assets     # or: bin/agent-loop setup install-assets --agent=claude
 ```
 
 The tracked `AGENTS.md` and `CLAUDE.md` files remain the small repository
