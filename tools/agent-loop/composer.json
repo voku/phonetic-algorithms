@@ -5,7 +5,7 @@
   "license": "MIT",
   "require": {
     "php": "^8.3",
-    "voku/agent-loop": "0.24.5"
+    "voku/agent-loop": "0.24.6"
   },
   "config": {
     "allow-plugins": false,
