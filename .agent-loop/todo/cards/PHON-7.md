@@ -5,12 +5,12 @@
 - **Status:** Selected
 - **Domain:** phonetic
 - **Created:** 2026-08-16T15:31:45+00:00
-- **Updated:** 2026-08-16T15:56:56+00:00
+- **Updated:** 2027-01-02T10:26:00+00:00
 - **Summary:** New PhoneticSwedish class for Swedish orthography, wired into Phonetic('sv').
-- **Next:** Decide fold-vs-expand for a-ring/a-umlaut/o-umlaut first (see finding.2026-08-16 phonetic.diacritic_fold_or_expand); swedish keyboards have these keys, so folding is probably wrong here.
+- **Next:** Plan: å, ä and ö are written by their sound, because Swedish keyboards have them (finding.2026-08-16.a8a8e7).
 - **Priority:** 7
 - **Wave:** 4
 - **Format version:** 1
 
 ## Agent Task Brief
-Add PhoneticSwedish. Design note: the front vowels that soften a consonant include a-ring, a-umlaut and o-umlaut, so the sje-sound rules (sj/skj/stj/sch, sk before a front vowel) and the tje-sound rules (tj/kj, k before a front vowel) have to run BEFORE UTF8::to_ascii folds them - unlike every language shipped so far, where the fold may happen first.
+Add PhoneticSwedish. Design note: k, g and sk are soft before the front vowels e, i, y, ä and ö, and hard before a, o, u and å. So the sje-sound rules (sj/skj/stj/sch, sk before a front vowel) and the tje-sound rules (tj/kj, k before a front vowel) have to run BEFORE UTF8::to_ascii folds å and ä to a and ö to o - unlike every language shipped so far, where the fold may happen first.
