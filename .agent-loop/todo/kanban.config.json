@@ -1,7 +1,6 @@
 {
     "projectPrefix": "PHON",
     "cardDirectory": "todo/cards",
-    "legacyCardDirectory": "todo/jira",
     "archiveDirectory": "todo/archive",
     "lanes": [
         "BACKLOG",

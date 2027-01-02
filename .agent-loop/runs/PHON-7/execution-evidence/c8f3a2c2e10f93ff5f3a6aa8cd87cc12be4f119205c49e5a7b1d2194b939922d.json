@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T11:25:49+00:00",
+    "reference": "execution-evidence:sha256:c8f3a2c2e10f93ff5f3a6aa8cd87cc12be4f119205c49e5a7b1d2194b939922d",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "source_digest": "sha256:8e86d45a3b956fcb205bc498d0522e9663587f0e548a879aaac0bc57d5a66be4",
+    "source_reference": "workspace-file:src/voku/helper/Phonetic.php",
+    "stage_id": "blindspot-review",
+    "task_id": "PHON-7"
+}

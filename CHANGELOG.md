@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Added
+- new language "sv": "PhoneticSwedish"
 
 ## [6.1.1] - 2026-12-18
 ### Fixed

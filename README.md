@@ -21,6 +21,7 @@ Fuzzy searching for words that sound alike but are written differently.
 | `nl` | `PhoneticDutch`        | rule set documented in the class                                                                   | letters |
 | `pl` | `PhoneticPolish`       | rule set documented in the class                                                                   | letters |
 | `pt` | `PhoneticPortuguese`   | rule set documented in the class                                                                   | letters |
+| `sv` | `PhoneticSwedish`      | rule set documented in the class                                                                   | letters |
 
 "Kölner Phonetik", "metaphone" and "SOUNDEX FR" are published algorithms and are
 implemented as published.
@@ -39,7 +40,13 @@ They are built for the mistakes people really make in that language, for example
 
 (new Phonetic('pl'))->phonetic_word('Wałęsa'); // 'VALESA'
 (new Phonetic('pl'))->phonetic_word('Walesa'); // 'VALESA' - a query without diacritics still matches
+
+(new Phonetic('sv'))->phonetic_word('Källberg');  // 'TJELBERJ'
+(new Phonetic('sv'))->phonetic_word('Kjellberg'); // 'TJELBERJ' - "k" is soft before "ä"
 ```
+
+In Swedish "å", "ä" and "ö" are letters of their own, with a sound of their own.
+So a Swedish query has to contain them: "Akerlund" does not find "Åkerlund".
 
 Codes from different languages are not comparable with each other: pick the
 language of the data you are searching in.

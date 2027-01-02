@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T11:17:46+00:00",
+    "reference": "execution-evidence:sha256:38d84fc4c673751aede4bb842c00d92c8950b542a5967c2b56a2156dd807c508",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "source_digest": "sha256:14d16ec40429bde84be53b83597e7f31cbeae9536dd30480793b437aad8d339f",
+    "source_reference": "workspace-file:tests/SwedishPhoneticAlgorithmsTest.php",
+    "stage_id": "correctness-review",
+    "task_id": "PHON-7"
+}

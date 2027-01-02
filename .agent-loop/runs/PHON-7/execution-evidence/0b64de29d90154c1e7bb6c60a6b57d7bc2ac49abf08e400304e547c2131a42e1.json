@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T11:24:31+00:00",
+    "reference": "execution-evidence:sha256:0b64de29d90154c1e7bb6c60a6b57d7bc2ac49abf08e400304e547c2131a42e1",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "source_digest": "sha256:4fc146cc4709c2420f91abea8129dd7d9cf32496bf236641535aac15b968a2ab",
+    "source_reference": "workspace-file:src/voku/helper/PhoneticSwedish.php",
+    "stage_id": "correctness-review",
+    "task_id": "PHON-7"
+}

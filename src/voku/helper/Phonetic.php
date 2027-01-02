@@ -12,7 +12,7 @@ namespace voku\helper;
 final class Phonetic
 {
   /**
-   * @var array{de: string, en: string, es: string, fr: string, it: string, nl: string, pl: string, pt: string}
+   * @var array{de: string, en: string, es: string, fr: string, it: string, nl: string, pl: string, pt: string, sv: string}
    */
   private $availableLanguages = array(
       'de' => 'German',
@@ -23,6 +23,7 @@ final class Phonetic
       'nl' => 'Dutch',
       'pl' => 'Polish',
       'pt' => 'Portuguese',
+      'sv' => 'Swedish',
   );
 
   /**

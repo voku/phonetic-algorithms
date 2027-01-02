@@ -1,0 +1,226 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2027-01-02T10:44:32+00:00",
+            "approved_by": "Lars Moelleken",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "content_binding": {
+                "contract_sha256": "sha256:05e9976ac35e6b606ae3d8a6c3d667f5bc5012ccdc5737782a5883f84f344d29",
+                "status": "verified"
+            },
+            "contract_revision": 2,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "claude",
+            "source": {
+                "path": ".agent-loop/contracts/PHON-7/contract.json",
+                "sha256": "sha256:ec1e16ed2f4ffeff0f51f1ced76ed09ac89f70a84e2cb025557214bd9732d565"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "PHON-7",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:75eb290014574c66015ba3f53424bf49bf9df8dcd38f8c813bc27af1eca9eb01"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "not_linked"
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan PHON-7 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:f8181d8ad26e3151f5844eab3ed9892dd6f9beb56abffc6423f90b16b753ee05",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:PHON-7:510fcd09deac4089",
+            "source": {
+                "path": ".agent-loop/runs/PHON-7/verification.json",
+                "sha256": "sha256:99a1ae32cb27a6550d47a81657a4b941e3215ef28c494df357fd0fe85346253e"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "The soft sounds follow the letter that stands in the word: k, g and sk are soft before e, i, y, ä and ö, and hard before a, o, u and å. Tests show it with at least: kök and köpa soft, kål and katt hard; gäst soft, gå hard; skön and sked soft, skål and skola hard.",
+                "The letters are written by their sound: å as O, ä as E and ö as OE. Åberg and Oberg get one key, Bäckström and Beckström get one key, and Öberg and Åberg get different keys.",
+                "Akerlund and Åkerlund get different keys, because a and å are different sounds. A test shows it, and the docblock of PhoneticSwedish and the README say that a query has to contain å, ä and ö.",
+                "These spellings of one name get one key each: Karlsson, Carlsson and Karlson; Kristina and Christina; Wallin and Vallin; Persson and Pärsson; Lindqvist, Lindkvist and Lindquist.",
+                "Every row of the sound table in the docblock of PhoneticSwedish has at least one test of its own, as in the class and the test for Dutch.",
+                "For every input the key contains only A to Z, and it is empty for an empty input and for one without letters.",
+                "Phonetic('sv') returns the keys of PhoneticSwedish, the language table in README.md has a row for sv, and CHANGELOG.md names the new language under Unreleased."
+            ],
+            "content_sha256": "sha256:05e9976ac35e6b606ae3d8a6c3d667f5bc5012ccdc5737782a5883f84f344d29",
+            "goal": "Add PhoneticSwedish and make it available as new Phonetic('sv'), so that Swedish words and names that sound alike but are written differently get the same key.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 2,
+            "run_revision": 2,
+            "source": {
+                "path": ".agent-loop/contracts/PHON-7/contract.json",
+                "sha256": "sha256:ec1e16ed2f4ffeff0f51f1ced76ed09ac89f70a84e2cb025557214bd9732d565"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 2,
+            "contract_source": {
+                "path": ".agent-loop/contracts/PHON-7/contract.json",
+                "sha256": "sha256:ec1e16ed2f4ffeff0f51f1ced76ed09ac89f70a84e2cb025557214bd9732d565"
+            },
+            "created_by": "claude",
+            "document": {
+                "path": ".agent-loop/recall/PHON-7/execution-contract.md",
+                "sha256": "sha256:d130717dcda9be584f5965c2c0342ee1dfb834589972ce9e4aeab3fbb0b593cc"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "prompt_ids": [
+                "test-driven-development"
+            ],
+            "prompt_policy_sha256": "5678efd5f9405b45f57847e204357bdb4c803d36d9112c863b3de1ba30e95c3a",
+            "recall_bundle_sha256": "37f36efa109359b6c0fe013b8189aa7f02b8db34690536de8551a5f36603b82a",
+            "required": true,
+            "source": {
+                "path": ".agent-loop/recall/PHON-7/execution-contract.json",
+                "sha256": "sha256:02bb70a54681e82229492e72ebd2274d592b7da53abe55685bd4e652cc277fc7"
+            },
+            "state": "ready"
+        },
+        "execution_plan": {
+            "digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/PHON-7/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2027-01-02T11:26:16+00:00",
+            "decided_by": "claude",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:PHON-7:510fcd09deac4089",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/ddcd049cdfca3617cd140f35d83e6e0b826edb8150e35ab1caf3c28b74c15e64.json",
+                "sha256": "sha256:bae1eb83edb31a00b561a94ead0438753fa745f8e5e1e8befb40d3763e50d12e"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:4637b881e54009673ad2ff9655108a12ab9c055b30f2e1e5ea10d307988aa5ad",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:d8c7cc5c2177be8434b4e0a413172dce70f8bbda57009c0e35a4d2403f51e272"
+            },
+            "stale_entries": [
+                {
+                    "path": "src/voku/helper/Phonetic.php",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 1,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:PHON-7:510fcd09deac4089",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "37f36efa109359b6c0fe013b8189aa7f02b8db34690536de8551a5f36603b82a",
+            "compilation_id": "compilation.PHON-7.2027-01-02-105802.90d058f3",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "852841a2fff6e67a664e4f20277ea084799103d200e37ec1b828643bab714565",
+            "source": {
+                "path": ".agent-loop/recall/PHON-7/meta.json",
+                "sha256": "sha256:3ca5338ca047bf66c8a72addbed1cdd11cba79a3024911140d935f967fafff50"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/PHON-7/reviews/PHON-7.blindspots.json",
+                "sha256": "sha256:2a88d4db87ff0700cd3ee7a1d1d1a0b3b87a242cdf7cf463a6d6f2e60211cb76"
+            },
+            "state": "ok"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "c70b588d6a619f90345a451a6658818f1f19fa80",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2027-01-02-phon-7-r2-518e408a",
+            "source": {
+                "path": ".agent-loop/sessions/2027-01-02-phon-7-r2-518e408a/session.json",
+                "sha256": "sha256:98eeb8872dbdfa3764cf6b471fe19f75e0b7b47f48d3bfc8faae28b4a01d03af"
+            },
+            "state": "done",
+            "task_id": "PHON-7"
+        },
+        "verification": {
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:f8181d8ad26e3151f5844eab3ed9892dd6f9beb56abffc6423f90b16b753ee05",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:PHON-7:510fcd09deac4089",
+            "source": {
+                "path": ".agent-loop/runs/PHON-7/verification.json",
+                "sha256": "sha256:99a1ae32cb27a6550d47a81657a4b941e3215ef28c494df357fd0fe85346253e"
+            },
+            "source_session_id": "2027-01-02-phon-7-r2-518e408a",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "PHON-7"
+}

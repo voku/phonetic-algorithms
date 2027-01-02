@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+    "contract_revision": 2,
+    "evidence_kind": "validation_identity",
+    "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T11:10:56+00:00",
+    "reference": "execution-evidence:sha256:3a8e062cee46323a0cd73070e14b3b1d30a4e35fc1d98a0eaf66696709a2bbee",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "source_digest": "sha256:edf584156455c22fadc717b63896eb8d5747623775e34e692c709db70a35b58a",
+    "source_reference": "php tools/agent-loop/vendor/bin/phpstan analyse -c phpstan.neon",
+    "stage_id": "pre-review-validation",
+    "task_id": "PHON-7"
+}
