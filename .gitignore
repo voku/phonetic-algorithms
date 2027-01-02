@@ -28,3 +28,4 @@ composer.lock
 /.agent-loop/sessions/
 /.agent-loop/edit/
 /.agent-loop/tool-inventory.json
+/.agent-loop/**/*.lock
