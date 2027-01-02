@@ -1,0 +1,57 @@
+{
+    "acceptance_criteria": [
+        "The soft sounds follow the letter that stands in the word: k, g and sk are soft before e, i, y, ä and ö, and hard before a, o, u and å. Tests show it with at least: kök and köpa soft, kål and katt hard; gäst soft, gå hard; skön and sked soft, skål and skola hard.",
+        "The letters are written by their sound: å as O, ä as E and ö as OE. Åberg and Oberg get one key, Bäckström and Beckström get one key, and Öberg and Åberg get different keys.",
+        "Akerlund and Åkerlund get different keys, because a and å are different sounds. A test shows it, and the docblock of PhoneticSwedish and the README say that a query has to contain å, ä and ö.",
+        "These spellings of one name get one key each: Karlsson, Carlsson and Karlson; Kristina and Christina; Wallin and Vallin; Persson and Pärsson; Lindqvist, Lindkvist and Lindquist.",
+        "Every row of the sound table in the docblock of PhoneticSwedish has at least one test of its own, as in the class and the test for Dutch.",
+        "For every input the key contains only A to Z, and it is empty for an empty input and for one without letters.",
+        "Phonetic('sv') returns the keys of PhoneticSwedish, the language table in README.md has a row for sv, and CHANGELOG.md names the new language under Unreleased."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2027-01-02T10:44:32+00:00",
+    "approved_by": "Lars Moelleken",
+    "approved_contract_sha256": "sha256:05e9976ac35e6b606ae3d8a6c3d667f5bc5012ccdc5737782a5883f84f344d29",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "c70b588d6a619f90345a451a6658818f1f19fa80",
+    "behavior_anchors": [],
+    "created_at": "2027-01-02T10:26:19+00:00",
+    "explanation_digest": "sha256:4aba0ba3871b3d191e5dc5ac825d50b3a3cfa0873acefd17117640ad17a31b7b",
+    "goal": "Add PhoneticSwedish and make it available as new Phonetic('sv'), so that Swedish words and names that sound alike but are written differently get the same key.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No change to the keys of the other languages, to PhoneticInterface or to any other public method.",
+        "No option and no second key for a query that is typed without å, ä and ö."
+    ],
+    "operating_prompt_manifest": "tools/agent-loop/vendor/voku/agent-recall-compiler/resources/skills/agent-recall-consumer/operating-prompts.json",
+    "operating_prompts": [
+        {
+            "arguments": [],
+            "id": "test-driven-development"
+        }
+    ],
+    "planned_by": "claude",
+    "recorded_by": "claude",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 2,
+    "schema_version": "1.0",
+    "scope": [
+        "src/voku/helper/PhoneticSwedish.php",
+        "src/voku/helper/Phonetic.php",
+        "tests/SwedishPhoneticAlgorithmsTest.php",
+        "README.md",
+        "CHANGELOG.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "PHON-7",
+    "updated_at": "2027-01-02T10:44:32+00:00",
+    "validation": [
+        "php vendor/bin/phpunit -c phpunit.xml",
+        "php tools/agent-loop/vendor/bin/phpstan analyse -c phpstan.neon"
+    ]
+}

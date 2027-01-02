@@ -1,0 +1,14 @@
+{
+    "contract_revision": 2,
+    "contract_source": {
+        "path": ".agent-loop/contracts/PHON-7/contract.json",
+        "sha256": "sha256:ec1e16ed2f4ffeff0f51f1ced76ed09ac89f70a84e2cb025557214bd9732d565"
+    },
+    "kind": "governed_run",
+    "learning_root": ".agent-loop/learning",
+    "prepared_at": "2027-01-02T10:58:02+00:00",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "session_id": "2027-01-02-phon-7-r2-518e408a",
+    "task_id": "PHON-7"
+}

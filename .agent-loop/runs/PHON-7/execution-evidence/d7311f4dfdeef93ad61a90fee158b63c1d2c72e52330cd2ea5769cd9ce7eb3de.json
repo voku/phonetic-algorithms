@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T11:24:31+00:00",
+    "reference": "execution-evidence:sha256:d7311f4dfdeef93ad61a90fee158b63c1d2c72e52330cd2ea5769cd9ce7eb3de",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "source_digest": "sha256:0174dfda17f2d1682f0f881ec804d874161d52b4c5fe83114b0512690d59753e",
+    "source_reference": "workspace-file:CHANGELOG.md",
+    "stage_id": "correctness-review",
+    "task_id": "PHON-7"
+}

@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+    "contract_revision": 2,
+    "evidence_kind": "validation_identity",
+    "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+    "kind": "execution_evidence",
+    "recorded_at": "2027-01-02T11:19:07+00:00",
+    "reference": "execution-evidence:sha256:fa5f28c5db5973a6137f9dc02e4ede409968f28fda30d4b59551c44108207ecd",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "source_digest": "sha256:000f7f6f40405e53e66982ffc8451a32375e55a18f975083b80f25eaecfd9291",
+    "source_reference": "php vendor/bin/phpunit -c phpunit.xml",
+    "stage_id": "pre-review-validation",
+    "task_id": "PHON-7"
+}

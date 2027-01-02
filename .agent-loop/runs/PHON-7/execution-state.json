@@ -1,0 +1,522 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+    "contract_revision": 2,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+    "history": [
+        {
+            "accepted_at": "2027-01-02T11:07:43+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:07:43+00:00",
+                "artifact_references": [],
+                "candidate_revision": "c70b588d6a619f90345a451a6658818f1f19fa80",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "c70b588d6a619f90345a451a6658818f1f19fa80",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "outcome": "completed",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:edbba769",
+                "summary": "Pattern: src/voku/helper/PhoneticDutch.php (class, docblock table) and tests/DutchPhoneticAlgorithmsTest.php (one provider row per table row). Entry point: src/voku/helper/Phonetic.php:15-27 (the array of languages and its type), the class name is built from the value. Input: UTF8::filter() makes valid NFC text, so a decomposed Å is the same letter; UTF8::to_ascii() would turn å into a and ö into o, so the Swedish letters have to be protected before it. Order matters: the soft rules look at the letter that follows, so vowels are replaced last; gg, ck, kk and ng before the soft g and k; rl+g before gr (Ahlgren, Berggren) stays hard. Measured before: the brief holds the numbers. Ruled out: hard k and g inside a word (no gain on real surnames, and the Contract says otherwise), i for j in old spellings (Skiöld), tz as s. Not checked: PHP 7.0 is not here, CI covers it.",
+                "task_id": "PHON-7",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:10:54+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:10:54+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:4c9fa4e5565eabbfcf8f2409a37e55643e32defca274ab913679a8af1762323e",
+                    "execution-evidence:sha256:50aa420580f58e89fd23c0e363917c60c5b69b41584733a967a6b6777713e1e5",
+                    "execution-evidence:sha256:27d6945139e3ec501195849ae181c800502e042aa538a5261a8374df10e0ef93",
+                    "execution-evidence:sha256:4d6796696cb9452e370054723206299b707f6e167dacb28f0188e5e80cd78132",
+                    "execution-evidence:sha256:3caa3fd05c0b031d154b78cb5c82fec49bae36a4e05f5cc0034467fd867cd553"
+                ],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:4c9fa4e5565eabbfcf8f2409a37e55643e32defca274ab913679a8af1762323e",
+                    "execution-evidence:sha256:50aa420580f58e89fd23c0e363917c60c5b69b41584733a967a6b6777713e1e5",
+                    "execution-evidence:sha256:27d6945139e3ec501195849ae181c800502e042aa538a5261a8374df10e0ef93",
+                    "execution-evidence:sha256:4d6796696cb9452e370054723206299b707f6e167dacb28f0188e5e80cd78132",
+                    "execution-evidence:sha256:3caa3fd05c0b031d154b78cb5c82fec49bae36a4e05f5cc0034467fd867cd553"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "context_id": "phon7-builder",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "outcome": "completed",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:788d6d6e",
+                "summary": "PhoneticSwedish is an ordered table of rules (src/voku/helper/PhoneticSwedish.php:21-45): a replaced part becomes upper-case, so later rules still see the letters around it. VERIFIED: the tests failed first (128 errors), now the suite passes (843 tests). Removing any rule, alternative or letter of a rule (95 changes) breaks a test. Over 16153 real surnames, 1055 of 1073 pairs that eSpeak NG speaks alike share a key; the largest groups are spellings of one name. The PHPStan the Contract names was not installed in tools/agent-loop (already on master); it is installed here and added in the branch claude/agent-loop-0.29. Deviation from the brief: the rules were written together, not one failing group at a time; the 95 changes make up for it. Not run: PHP 7.0 to 8.2.",
+                "task_id": "PHON-7",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:10:56+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:10:56+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:80fa38bd281247785e5f840a69306f16bf2f87a918a2d84020237dac149fbac3",
+                    "execution-evidence:sha256:76ec54427c25581f23ca388eb43c956a2b4b3e925a7c616b56d6256356816d01"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "outcome": "pass",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:d9a6ad15ec0513623643172af21c716a76ca19f4fd92d6b2bcd3a9f4eb7361e8",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php tools/agent-loop/vendor/bin/phpstan analyse -c phpstan.neon",
+                "task_id": "PHON-7",
+                "validation_references": [
+                    "execution-evidence:sha256:80fa38bd281247785e5f840a69306f16bf2f87a918a2d84020237dac149fbac3",
+                    "execution-evidence:sha256:76ec54427c25581f23ca388eb43c956a2b4b3e925a7c616b56d6256356816d01"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:17:46+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:17:46+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:7363db7d5982c06083eb6fc7839dcc752d15cb15615b91dba8daf9c10a9583e5",
+                    "execution-evidence:sha256:38d84fc4c673751aede4bb842c00d92c8950b542a5967c2b56a2156dd807c508"
+                ],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:7363db7d5982c06083eb6fc7839dcc752d15cb15615b91dba8daf9c10a9583e5",
+                    "execution-evidence:sha256:38d84fc4c673751aede4bb842c00d92c8950b542a5967c2b56a2156dd807c508"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "context_id": "phon7-correctness",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "findings": [
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:125",
+                            "src/voku/helper/PhoneticSwedish.php:98",
+                            "tests/SwedishPhoneticAlgorithmsTest.php:292"
+                        ],
+                        "id": "NONLETTER-KEY",
+                        "message": "Acceptance criterion 'For every input the key ... is empty ... for one without letters' is missed: '100 €' gives EUR, '§ 12' gives S, '£500' gives PS, '°' gives DEG, and 'Kök€' gives TJOETJEUR instead of TJOEK. to_ascii turns symbols into letters, which are lower-cased and kept. Fix: remove everything that is not \\p{L} or \\p{M} before the transliteration, and add such inputs to testKeyAlphabet.",
+                        "severity": "FAIL"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:80",
+                            "src/voku/helper/PhoneticSwedish.php:23"
+                        ],
+                        "id": "SJ-ROW",
+                        "message": "The SJ row is less exact than the code: 'ch' at the start counts only before a vowel (Christer gives K), and 'tion'/'sion' only when not at the start (tionde). Fix: say so in the row.",
+                        "severity": "INFO"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:136"
+                        ],
+                        "id": "LONG-INPUT",
+                        "message": "One letter or letter pair repeated 50,000 times gives an empty key because the PCRE JIT stack runs out; 20,000 works. Not relevant for words or names, no change needed.",
+                        "severity": "INFO"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:38",
+                            "src/voku/helper/PhoneticSwedish.php:97"
+                        ],
+                        "id": "FF-START",
+                        "message": "'ff' at the start gives FV (Ffrank gives FVRANK), although the docblock says a double letter is written once. Very rare; '^ff?' in the F rule would remove it.",
+                        "severity": "INFO"
+                    }
+                ],
+                "outcome": "changes_required",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:99d87e04",
+                "summary": "One acceptance criterion is missed: input without letters can get a key (\"100 €\" gives EUR, \"§ 12\" gives S), and \"Kök€\" gets another key than \"Kök\". All other criteria hold when run, every docblock row has a test, 39 of 39 rule mutations are caught, and the keys of the eight other languages are unchanged on 40,000 surnames.",
+                "task_id": "PHON-7",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:17:46+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:17:46+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:c0e5582db750160fff66bc4ac9d0affda18c327a9f0e7bf1b379294ed7897929",
+                    "execution-evidence:sha256:84276dc21dc974869d5e89163beb722645f9c12f4af8746d15ab7f2fc59ae2a6"
+                ],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:c0e5582db750160fff66bc4ac9d0affda18c327a9f0e7bf1b379294ed7897929",
+                    "execution-evidence:sha256:84276dc21dc974869d5e89163beb722645f9c12f4af8746d15ab7f2fc59ae2a6"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:f4cac7f5b069671a954194bc109e1f55bebcd8d8",
+                "context_id": "phon7-blindspot",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "findings": [
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:46",
+                            "src/voku/helper/PhoneticSwedish.php:43",
+                            "src/voku/helper/PhoneticSwedish.php:97",
+                            "src/voku/helper/PhoneticSwedish.php:136"
+                        ],
+                        "id": "BLIND-1",
+                        "message": "The docblock says a double letter is written once, but each ö becomes OE before the collapse, so öö gives OEOE (and xx gives KSKS). Variants of one name get different keys: Lööf LOEOEV / Löf LOEV, Höök/Hök, Höög/Hög. This misses the goal and the documented rule; 231 surnames with 8867 bearers contain öö or xx. Fix: '/ö+/u' => 'OE' and '/x+/u' => 'KS', with a test for each.",
+                        "severity": "FAIL"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:122",
+                            "src/voku/helper/PhoneticSwedish.php:125",
+                            "tests/SwedishPhoneticAlgorithmsTest.php:292"
+                        ],
+                        "id": "BLIND-2",
+                        "message": "Acceptance criterion 'For every input the key ... is empty ... for one without letters' is missed: UTF8::to_ascii() spells symbols out and the result is read as letters. € and 100 € = EUR, £ = PS, § 5 = S, 20° = DEG, 3×4 = KS, © = K. Phonetic('sv')->phonetic_matches('EUR', ['100 €']) matches. Fix: remove /\\P{L}+/u before the ASCII step and test €, ° and ×.",
+                        "severity": "FAIL"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:136",
+                            "tests/SwedishPhoneticAlgorithmsTest.php:286"
+                        ],
+                        "id": "BLIND-3",
+                        "message": "With PCRE JIT, '/(.)\\1+/' exhausts the JIT stack from 24574 equal letters in a row; preg_replace returns null and the whole key is silently empty although the input has letters. Not realistic for names. '/(.)(?=\\1)/' => '' gives the same keys and works for 1 million letters; a possessive quantifier does not.",
+                        "severity": "WARN"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:80",
+                            "src/voku/helper/PhoneticSwedish.php:23"
+                        ],
+                        "id": "BLIND-4",
+                        "message": "The sound table says 'sh and ch (at the start)' is SJ, which read literally makes Christina SJ. The code does it for ch only before a vowel; the row should say so.",
+                        "severity": "WARN"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:101"
+                        ],
+                        "id": "BLIND-5",
+                        "message": "The docblock says the table was checked against the pronunciation of the surnames. That pronunciation is eSpeak NG's synthetic one, which reads Lööf with two vowels and so hid BLIND-1. Name eSpeak in the sentence.",
+                        "severity": "INFO"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:23"
+                        ],
+                        "id": "BLIND-6",
+                        "message": "Known limits of the ch rule: Chatarina (590 bearers) is SJATARINA and does not match Katarina; Ann-Charlotte (7062) is ANKARLOTE although Charlotte is SJARLOTE, because ^ does not see the second part of a hyphenated name.",
+                        "severity": "INFO"
+                    },
+                    {
+                        "evidence": [
+                            "src/voku/helper/PhoneticSwedish.php:122"
+                        ],
+                        "id": "BLIND-7",
+                        "message": "The hyphen is removed before the rules, so the vowel after it softens the letter before it: Erik-Emil ERITJEMIL, Eric-Emil ERISEMIL. Rare, and PhoneticDutch strips hyphens the same way.",
+                        "severity": "INFO"
+                    }
+                ],
+                "outcome": "changes_required",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:81bd0ca8",
+                "summary": "Two blocking defects. (1) A doubled ö is not written once, against the class's own rule and the goal: Lööf=LOEOEV but Löf=LOEV, Höök/Hök, Höög/Hög; 231 surnames with 8867 bearers contain öö or xx. (2) Inputs without letters get a key, against the criterion for every input: € = EUR, £ = PS, 20° = DEG, 3×4 = KS, also through Phonetic('sv'). Small fixes for both keep the existing Swedish tests green. Keys are identical with portable-utf8 6.0.0 and 7.2.5; a real PHP 7.0 was not available.",
+                "task_id": "PHON-7",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:19:06+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:19:06+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:883ddf9d37b3ed32f4087121f96c6c1358fdbd233e72f06de6aeed107eda9066",
+                    "execution-evidence:sha256:4c86504a2ccb6eaeb49fe60d491dc8f580bdafaf63eb410bc8900ecc643c6bb4"
+                ],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:883ddf9d37b3ed32f4087121f96c6c1358fdbd233e72f06de6aeed107eda9066",
+                    "execution-evidence:sha256:4c86504a2ccb6eaeb49fe60d491dc8f580bdafaf63eb410bc8900ecc643c6bb4"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "context_id": "phon7-build",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "outcome": "completed",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:dc3c68ef",
+                "summary": "Repair of both blocking findings and the small ones. Signs that are no letters are removed before the transliteration, so a sign alone has no key and does not change the letter before it. A doubled ö, x and a double f at the start are written once (Lööf = Löf = LOEV). The collapse of double letters works for any length. The SJ row names when ch, tion and sion count, and the docblock names eSpeak NG. New tests for each failed before. 844 tests and PHPStan pass; 1055 of 1073 surname pairs with the same sound keep one key, as before. Left as known limits: a hyphen is removed before the rules (Ann-Charlotte), and Chatarina does not match Katarina.",
+                "task_id": "PHON-7",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:19:09+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:19:09+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:385c8c22ba0fd150c53983c5c8e3b42703b1853f13ab355c38897dc6ab4fb418",
+                    "execution-evidence:sha256:fa004389e5d18b400f0423e5ccfba066905fb32521efefbf849d6af073450d38"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "outcome": "pass",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:2decc7aebf7aabb3dc66b4c592f1a5b48cfd1c3d9b48c242111d41364e56f6bf",
+                "summary": "[OK] php vendor/bin/phpunit -c phpunit.xml\n\n[OK] php tools/agent-loop/vendor/bin/phpstan analyse -c phpstan.neon",
+                "task_id": "PHON-7",
+                "validation_references": [
+                    "execution-evidence:sha256:385c8c22ba0fd150c53983c5c8e3b42703b1853f13ab355c38897dc6ab4fb418",
+                    "execution-evidence:sha256:fa004389e5d18b400f0423e5ccfba066905fb32521efefbf849d6af073450d38"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:24:31+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:24:31+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d7311f4dfdeef93ad61a90fee158b63c1d2c72e52330cd2ea5769cd9ce7eb3de",
+                    "execution-evidence:sha256:a1dff740e480a5cf9f1a5aeb955ea7c5180c6833566a30c2f2a9de345ecbb797",
+                    "execution-evidence:sha256:279a1a53e290146779414e06d42a1352b5f3bdc4de73e4c2d60973220f3d5e28",
+                    "execution-evidence:sha256:0b64de29d90154c1e7bb6c60a6b57d7bc2ac49abf08e400304e547c2131a42e1",
+                    "execution-evidence:sha256:c94fab9f352ba43170f76c2e194a2610f231bec85e06199932d6a855fc600d34"
+                ],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d7311f4dfdeef93ad61a90fee158b63c1d2c72e52330cd2ea5769cd9ce7eb3de",
+                    "execution-evidence:sha256:a1dff740e480a5cf9f1a5aeb955ea7c5180c6833566a30c2f2a9de345ecbb797",
+                    "execution-evidence:sha256:279a1a53e290146779414e06d42a1352b5f3bdc4de73e4c2d60973220f3d5e28",
+                    "execution-evidence:sha256:0b64de29d90154c1e7bb6c60a6b57d7bc2ac49abf08e400304e547c2131a42e1",
+                    "execution-evidence:sha256:c94fab9f352ba43170f76c2e194a2610f231bec85e06199932d6a855fc600d34"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "context_id": "phon7-correctness-2",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "observations": [
+                    "src/voku/helper/PhoneticSwedish.php:122 keeps combining marks, so 324 of them typed alone, without any base letter, still give a key (U+0363 gives A, U+064E gives A). 306 of these are vowel signs and similar that Unicode counts as alphabetic; the other 18 are mostly small combining Latin letters. Not blocking: such a mark belongs to a letter, and input made only of it is not expected from a word or name; usual accents, keycaps and emoji selectors give an empty key. Simplest local change if wanted: also remove marks that do not follow a letter.",
+                    "91,652 letters of other scripts, and some rare Latin ones, give an empty key when they stand alone, because to_ascii has no Latin letter for them. The Contract allows this (it only requires an empty key for input without letters), but the comment of testKeyAlphabet (tests/SwedishPhoneticAlgorithmsTest.php, above line 303) says the key is empty only when there is no letter. Only a test comment; no change needed for Swedish."
+                ],
+                "outcome": "pass",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:8a10155d",
+                "summary": "All four earlier findings are resolved. Over all 1,112,064 code points, every one that is neither a letter nor a combining mark gives an empty key and does not change the key of a word around it; no key leaves A to Z. All seven acceptance criteria hold when run, each docblock row matches the code and has a test. The repair changed 234 of 382,492 surname keys (those inspected all come from a double ö, ø or x) and left the eSpeak agreement at 1074 of 1092 pairs.",
+                "task_id": "PHON-7",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:25:49+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:25:49+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:945b2cd0bf44c5674ae6e5df9f51687d97469156135c621fd859bdea3c97eba1",
+                    "execution-evidence:sha256:0c327d3187b46f5127add7889874401973c7bef43a1e068e6c113052cd52d9c8",
+                    "execution-evidence:sha256:c8f3a2c2e10f93ff5f3a6aa8cd87cc12be4f119205c49e5a7b1d2194b939922d",
+                    "execution-evidence:sha256:e66da2c2829e0ab385044b095c6cd93d5b807243816613b5c25ab621837b09cb",
+                    "execution-evidence:sha256:2c9374295b64ba1aac57fd228b121d3f8b8618dfc401d7b845941c4e561358dd"
+                ],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:945b2cd0bf44c5674ae6e5df9f51687d97469156135c621fd859bdea3c97eba1",
+                    "execution-evidence:sha256:0c327d3187b46f5127add7889874401973c7bef43a1e068e6c113052cd52d9c8",
+                    "execution-evidence:sha256:c8f3a2c2e10f93ff5f3a6aa8cd87cc12be4f119205c49e5a7b1d2194b939922d",
+                    "execution-evidence:sha256:e66da2c2829e0ab385044b095c6cd93d5b807243816613b5c25ab621837b09cb",
+                    "execution-evidence:sha256:2c9374295b64ba1aac57fd228b121d3f8b8618dfc401d7b845941c4e561358dd"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "context_id": "phon7-blindspot-2",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "observations": [
+                    "src/voku/helper/PhoneticSwedish.php:122 keeps combining marks (\\p{M}), so an input of only a combining mark still gets a key for 324 code points, for example U+0364 = E or the Arabic vowel sign U+064E = A. 306 of them count as alphabetic in Unicode, none occurs in the 382492 surnames, and the earlier candidate did the same, so it does not block. Simplest alternative: return '' when the word has no \\p{L}; removing all marks would drop the vowels of Indic scripts.",
+                    "src/voku/helper/PhoneticSwedish.php:27: cc before e or i gives KS, so the double letter is not simply written once: Ricci (55 bearers) = RIKSI, a spelling Rici = RISI. Only 2 surnames with at least 30 bearers are affected, and KS is right for Swedish words such as accent. Known limit, no change needed.",
+                    "src/voku/helper/PhoneticSwedish.php:23: known limits of the ch rule from round 1 remain: Chatarina (590 bearers) does not match Katarina, and Ann-Charlotte (7062) has K where Charlotte has SJ, because ^ does not see the second part of a hyphenated name.",
+                    "src/voku/helper/PhoneticSwedish.php:122: the hyphen is removed before the rules, so the vowel after it softens the letter before it (Erik-Emil = ERITJEMIL). Rare, and PhoneticDutch strips hyphens the same way."
+                ],
+                "outcome": "pass",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:2:3c8e8e6f",
+                "summary": "Both blocking findings of round 1 are fixed and tested: a doubled ö or x is written once (Lööf = Löf = LOEV), and signs such as €, £, ° and × give an empty key. Over 382492 surnames 234 keys changed: 232 contain öö or xx, the other two are double names with ö meeting ö across the space. The repair caused no new failure for special, decomposed or capital letters, invalid UTF-8 or input up to 1 million bytes with PCRE JIT on and off; keys are identical with portable-utf8 6.0.0. A real PHP 7.0 run was not possible.",
+                "task_id": "PHON-7",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2027-01-02T11:25:49+00:00",
+            "handoff": {
+                "accepted_at": "2027-01-02T11:25:49+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "schema_version": "1.0",
+                "task_id": "PHON-7",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:8994deac8f938422f4fe50e30566c55b804195289da0411161db15b1612a833e",
+                    "execution-evidence:sha256:a139b5059c06b823c3050ce5e8d4e6b7254d2ebfd774d09e7684ccad7c3cd88d"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c70b588d6a619f90345a451a6658818f1f19fa80:d8510ffa88ae8fc667ea7a270bf6a129bd44e228",
+                "consistency_references": [
+                    "execution-evidence:sha256:4ae2700867f6246355080c8a6c797646215396158e86ebb73b7bac1ac774c72e"
+                ],
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:21b703eaf5880b9b27e90cef54e698719030f294d7ddcae5acad945fc0542078",
+                "outcome": "pass",
+                "run_id": "run:PHON-7:510fcd09deac4089",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:9b2a69492a5c4b09b07f75e444fe3f4cc293b58a4c3d6cb27a3de99ccbe035be",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task PHON-7: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[OK] tasks: 8 task file(s) parsed as optional references\n[OK] board: task PHON-7 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:PHON-7:510fcd09deac4089 binds active Session 2027-01-02-phon-7-r2-518e408a to approved Contract revision 2\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/phonetic-algorithms/.agent-loop/learning (3 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: PHON-7 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] php vendor/bin/phpunit -c phpunit.xml (pre-review-validation attempt 2 passed it on this candidate; execution-evidence:sha256:fa5f28c5db5973a6137f9dc02e4ede409968f28fda30d4b59551c44108207ecd)\n\n[REUSED] php tools/agent-loop/vendor/bin/phpstan analyse -c phpstan.neon (pre-review-validation attempt 2 passed it on this candidate; execution-evidence:sha256:d2754e194333a92281303dc79ad73f12b8a42cd53aebdc9f0cd40031de86d4b7)",
+                "task_id": "PHON-7",
+                "validation_references": [
+                    "execution-evidence:sha256:8994deac8f938422f4fe50e30566c55b804195289da0411161db15b1612a833e",
+                    "execution-evidence:sha256:a139b5059c06b823c3050ce5e8d4e6b7254d2ebfd774d09e7684ccad7c3cd88d"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "schema_version": "1.0",
+    "task_id": "PHON-7"
+}

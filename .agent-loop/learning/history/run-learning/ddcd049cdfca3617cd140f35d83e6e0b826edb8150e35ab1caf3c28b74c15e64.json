@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:PHON-7:510fcd09deac4089",
+    "decision": "follow_up_required",
+    "decided_by": "claude",
+    "decided_at": "2027-01-02T11:26:16+00:00",
+    "reason": null,
+    "finding_ids": [],
+    "follow_up_ref": "finding.2027-01-02.095c18",
+    "contract_revision": 2,
+    "implementation_snapshot": "sha256:f8181d8ad26e3151f5844eab3ed9892dd6f9beb56abffc6423f90b16b753ee05",
+    "validation_evidence_sha256": "sha256:44eb1cba210e5ab15b0d35ddbfd19c003b71bd3c389d52ff3dfa5ff0167a0a1f",
+    "review_evidence_sha256": "sha256:2a88d4db87ff0700cd3ee7a1d1d1a0b3b87a242cdf7cf463a6d6f2e60211cb76"
+}
