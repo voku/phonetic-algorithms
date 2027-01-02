@@ -6,7 +6,7 @@
   "require": {
     "php": "^8.3",
     "phpstan/phpstan": "^2.1",
-    "voku/agent-loop": "^0.29.11"
+    "voku/agent-loop": "^0.29.14"
   },
   "config": {
     "allow-plugins": false,
